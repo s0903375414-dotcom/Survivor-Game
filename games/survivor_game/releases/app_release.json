@@ -1,10 +1,10 @@
 {
-  "version": "1.7",
-  "versionCode": 9,
-  "notes": "圖鑑卡片改為胸部以上特寫構圖——臉部大而清晰、修正呆毛繪製",
+  "version": "1.8",
+  "versionCode": 11,
+  "notes": "立繪第三版：戰術部隊職業裝備 + 表情擴充 + 頭部傾斜多樣化",
   "apkPath": "releases/survivor-game.apk",
   "apkUrl": "/app/apk",
   "fileName": "survivor-game.apk",
-  "size": 12358862,
-  "releasedAt": "2026-10-24T13:52:11.752Z"
+  "size": 12360906,
+  "releasedAt": "2026-11-14T04:59:43.404Z"
 }

@@ -399,11 +399,14 @@
         var P = ch.palette;
         var cx = 512, W = 1024, H = 1280;
         var seed = hashSeed(ch.id);
-        var eyeShape = seed % 3;              // 0 圓眼 1 杏眼 2 微上揚
-        var mouthType = (seed >>> 3) % 3;     // 0 微笑 1 開口笑 2 貓嘴
+        var eyeShape = seed % 4;              // 0 圓眼 1 杏眼 2 微上揚 3 半睜(優等生)
+        var mouthType = (seed >>> 3) % 5;     // 0 微笑 1 開口笑 2 貓嘴 3 困擾波浪 4 喊叫
         var bangType = (seed >>> 6) % 3;      // 0 柔和瀏海 1 窗簾瀏海 2 公主瀏海
         var accessory = (seed >>> 9) % 4;     // 0 無 1 呆毛 2 髮夾 3 側蝴蝶結
         var collarType = (seed >>> 12) % 3;   // 0 水手領 1 蝴蝶結領 2 圍巾領
+        var tiltIdx = (seed >>> 15) % 3;      // 0 正 1 左傾 2 右傾(打破模板感)
+        var browStyle = (seed >>> 17) % 3;    // 0 平穩 1 微蹙 2 單眉挑起
+        var headTilt = [0, -0.06, 0.06][tiltIdx];
 
         // ---------- 背景 ----------
         ctx.fillStyle = vGrad(ctx, 0, 0, 0, H, '#151322', '#0d0c17');
@@ -640,6 +643,12 @@
             ctx.closePath(); ctx.fill();
         }
 
+        // ---------- 頭部群組:依角色微傾斜(以頸部為軸,打破全員同一姿勢的模板感) ----------
+        ctx.save();
+        ctx.translate(cx, 690);
+        ctx.rotate(headTilt);
+        ctx.translate(-cx, -690);
+
         // ---------- 臉(更圓潤的下巴線) ----------
         var faceG = ctx.createRadialGradient(cx, 420, 40, cx, 460, 220);
         faceG.addColorStop(0, '#fff2f0');
@@ -661,17 +670,26 @@
         });
 
         // ---------- 五官 ----------
-        // 眉(細而柔和)
+        // 眉(依 browStyle:平穩/微蹙/單眉挑起)
         ctx.strokeStyle = darken(P.hairDark, 0.72); ctx.lineWidth = 8; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(cx - 100, 462); ctx.quadraticCurveTo(cx - 74, 450, cx - 48, 458); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx + 100, 462); ctx.quadraticCurveTo(cx + 74, 450, cx + 48, 458); ctx.stroke();
+        if (browStyle === 1) { // 微蹙(內側下壓)
+            ctx.beginPath(); ctx.moveTo(cx - 100, 456); ctx.quadraticCurveTo(cx - 74, 452, cx - 48, 464); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(cx + 100, 456); ctx.quadraticCurveTo(cx + 74, 452, cx + 48, 464); ctx.stroke();
+        } else if (browStyle === 2) { // 單眉挑起(左高右平)
+            ctx.beginPath(); ctx.moveTo(cx - 100, 448); ctx.quadraticCurveTo(cx - 74, 440, cx - 48, 450); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(cx + 100, 462); ctx.quadraticCurveTo(cx + 74, 452, cx + 48, 458); ctx.stroke();
+        } else { // 平穩
+            ctx.beginPath(); ctx.moveTo(cx - 100, 462); ctx.quadraticCurveTo(cx - 74, 450, cx - 48, 458); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(cx + 100, 462); ctx.quadraticCurveTo(cx + 74, 450, cx + 48, 458); ctx.stroke();
+        }
 
         // 眼睛(左右對稱、視線一致;瀏海底 435 與眼頂 470 保持距離)
         var eyeY = 512, eyeDX = 86;
         function eyeV2(ex) {
             var tilt = (eyeShape === 2) ? 0.16 : (eyeShape === 1 ? 0.08 : 0);
-            var ry = (eyeShape === 1) ? 30 : 34;
+            var ry = (eyeShape === 1) ? 30 : (eyeShape === 3 ? 26 : 34);
             var rx = 34;
+            var lidded = (eyeShape === 3); // 半睜眼型:上眼瞼下壓
             ctx.save();
             ctx.translate(ex, eyeY);
             ctx.rotate(tilt * (ex < cx ? -1 : 1) * -1); // 外角微揚
@@ -699,11 +717,22 @@
             ctx.beginPath(); ctx.ellipse(-10, -10, 9, 11, -0.4, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = 'rgba(255,255,255,0.55)';
             ctx.beginPath(); ctx.ellipse(12, 12, 5, 6, 0.3, 0, Math.PI * 2); ctx.fill();
-            // 上睫毛(輕薄曲線,外角小翼)
-            ctx.strokeStyle = '#241d33'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+            // 上睫毛(輕薄曲線,外角小翼;半睜眼型眼瞼下壓蓋住虹膜上緣)
+            if (lidded) {
+                ctx.fillStyle = P.skin;
+                ctx.beginPath();
+                ctx.moveTo(-rx - 2, -ry - 6);
+                ctx.lineTo(rx + 2, -ry - 6);
+                ctx.lineTo(rx + 2, -ry + 10);
+                ctx.quadraticCurveTo(0, -ry + 22, -rx - 2, -ry + 10);
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.strokeStyle = '#241d33'; ctx.lineWidth = lidded ? 11 : 9; ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(-rx + 4, -ry + 8);
-            ctx.quadraticCurveTo(-10, -ry - 4, rx - 14, -ry + 4);
+            var lidY = lidded ? -ry + 12 : -ry + 8;
+            ctx.moveTo(-rx + 4, lidY);
+            ctx.quadraticCurveTo(-10, lidY - 6, rx - 14, lidY - 4);
             ctx.stroke();
             // 下眼線(淡)
             ctx.strokeStyle = 'rgba(36,29,51,0.28)'; ctx.lineWidth = 4;
@@ -733,9 +762,20 @@
             ctx.closePath(); ctx.fill();
             ctx.fillStyle = '#e88a9a';
             ctx.beginPath(); ctx.ellipse(cx, 626, 12, 6, 0, 0, Math.PI * 2); ctx.fill();
-        } else { // 貓嘴
+        } else if (mouthType === 2) { // 貓嘴
             ctx.beginPath(); ctx.moveTo(cx - 24, 602); ctx.quadraticCurveTo(cx - 10, 616, cx, 604); ctx.stroke();
             ctx.beginPath(); ctx.moveTo(cx + 24, 602); ctx.quadraticCurveTo(cx + 10, 616, cx, 604); ctx.stroke();
+        } else if (mouthType === 3) { // 困擾波浪嘴
+            ctx.beginPath();
+            ctx.moveTo(cx - 28, 606);
+            ctx.quadraticCurveTo(cx - 14, 596, cx, 606);
+            ctx.quadraticCurveTo(cx + 14, 616, cx + 28, 606);
+            ctx.stroke();
+        } else { // 喊叫(開口圓)
+            ctx.fillStyle = '#a8435a';
+            ctx.beginPath(); ctx.ellipse(cx, 612, 18, 22, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e88a9a';
+            ctx.beginPath(); ctx.ellipse(cx, 622, 10, 7, 0, 0, Math.PI * 2); ctx.fill();
         }
 
         // 腮紅(眼下外側 + 斜線光暈)
@@ -839,6 +879,119 @@
             ctx.closePath(); ctx.fill();
             ctx.fillStyle = darken(P.eye, 0.7);
             ctx.beginPath(); ctx.ellipse(bx, by + 6, 12, 14, 0, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // ---------- 職業裝備(戰術部隊:強化職業辨識度) ----------
+        var gear = { recruit: 'cap', scout: 'goggles', medic: 'medcap', gunner: 'ammobelt', engineer: 'hardhat', sniper: 'beret', vanguard: 'helmet', ace: 'officercap' }[ch.id];
+        if (gear === 'cap') { // 新兵:軍便帽(卡其色,與深綠髮色區隔)
+            ctx.fillStyle = '#8a8f66';
+            ctx.beginPath();
+            ctx.moveTo(cx - 118, 262);
+            ctx.quadraticCurveTo(cx, 130, cx + 118, 262);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#5c6142';
+            ctx.beginPath();
+            ctx.moveTo(cx - 128, 254);
+            ctx.quadraticCurveTo(cx, 292, cx + 128, 254);
+            ctx.quadraticCurveTo(cx, 268, cx - 128, 254);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#3f4430';
+            ctx.fillRect(cx - 118, 244, 236, 12);
+            drawStar(ctx, cx, 208, 14, '#e8d8a0', 0.95);
+        } else if (gear === 'goggles') { // 斥候:護目鏡(額前)
+            ctx.strokeStyle = '#2f3b4d'; ctx.lineWidth = 14;
+            ctx.beginPath(); ctx.moveTo(cx - 132, 300); ctx.quadraticCurveTo(cx, 268, cx + 132, 300); ctx.stroke();
+            [-58, 58].forEach(function (dx) {
+                ctx.fillStyle = '#2f3b4d';
+                ctx.beginPath(); ctx.ellipse(cx + dx, 322, 44, 32, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = hexA(P.eye, 0.85);
+                ctx.beginPath(); ctx.ellipse(cx + dx, 322, 33, 22, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                ctx.beginPath(); ctx.ellipse(cx + dx - 10, 313, 10, 6, -0.4, 0, Math.PI * 2); ctx.fill();
+            });
+        } else if (gear === 'medcap') { // 醫療兵:護士帽 + 紅十字
+            ctx.fillStyle = '#f5f6fa';
+            ctx.beginPath();
+            ctx.moveTo(cx - 92, 240);
+            ctx.lineTo(cx + 92, 240);
+            ctx.lineTo(cx + 76, 176);
+            ctx.lineTo(cx - 76, 176);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#e23b4e';
+            ctx.fillRect(cx - 8, 190, 16, 34);
+            ctx.fillRect(cx - 25, 199, 50, 16);
+        } else if (gear === 'hardhat') { // 工兵:工程安全帽
+            ctx.fillStyle = '#f0b429';
+            ctx.beginPath();
+            ctx.moveTo(cx - 108, 268);
+            ctx.quadraticCurveTo(cx, 138, cx + 108, 268);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#d99a1c';
+            ctx.beginPath();
+            ctx.moveTo(cx - 138, 262);
+            ctx.quadraticCurveTo(cx, 296, cx + 138, 262);
+            ctx.quadraticCurveTo(cx, 276, cx - 138, 262);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f0b429';
+            ctx.fillRect(cx - 9, 146, 18, 28);
+        } else if (gear === 'beret') { // 狙擊手:貝雷帽(深藍黑+亮緣,與深綠髮色區隔)
+            ctx.fillStyle = '#232a38';
+            ctx.beginPath(); ctx.ellipse(cx - 12, 214, 130, 58, -0.12, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.ellipse(cx - 12, 208, 122, 46, -0.12, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#12161f';
+            ctx.beginPath(); ctx.ellipse(cx - 12, 240, 130, 18, -0.12, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#c9ccd6';
+            ctx.beginPath(); ctx.ellipse(cx + 52, 172, 17, 13, -0.3, 0, Math.PI * 2); ctx.fill();
+        } else if (gear === 'helmet') { // 先鋒:戰術頭盔(亮灰,與深髮色區隔)
+            ctx.fillStyle = '#9aa3ae';
+            ctx.beginPath();
+            ctx.moveTo(cx - 140, 300);
+            ctx.quadraticCurveTo(cx - 150, 160, cx, 152);
+            ctx.quadraticCurveTo(cx + 150, 160, cx + 140, 300);
+            ctx.quadraticCurveTo(cx, 322, cx - 140, 300);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.35)';
+            ctx.beginPath(); ctx.ellipse(cx - 52, 200, 40, 18, -0.45, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#6b727c';
+            ctx.fillRect(cx - 140, 286, 280, 18);
+            ctx.fillStyle = hexA(P.eye, 0.75);
+            ctx.fillRect(cx - 26, 196, 52, 30);
+        } else if (gear === 'officercap') { // 王牌指揮官:大盤帽
+            ctx.fillStyle = darken(P.outfitDark, 0.85);
+            ctx.beginPath();
+            ctx.moveTo(cx - 132, 246);
+            ctx.quadraticCurveTo(cx, 120, cx + 132, 246);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#1f242e';
+            ctx.beginPath();
+            ctx.moveTo(cx - 150, 240);
+            ctx.quadraticCurveTo(cx, 296, cx + 150, 240);
+            ctx.quadraticCurveTo(cx, 262, cx - 150, 240);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#d4af37';
+            ctx.beginPath();
+            ctx.moveTo(cx - 96, 262);
+            ctx.lineTo(cx + 96, 262);
+            ctx.lineTo(cx + 90, 246);
+            ctx.lineTo(cx - 90, 246);
+            ctx.closePath(); ctx.fill();
+            drawStar(ctx, cx, 190, 20, '#d4af37', 1);
+        }
+        ctx.restore(); // 頭部群組結束(傾斜套用完畢)
+
+        // 機槍手:斜掛彈鏈(畫在身體上、頭部群組之外)
+        if (gear === 'ammobelt') {
+            ctx.save();
+            ctx.translate(cx, 862);
+            ctx.rotate(-0.62);
+            ctx.fillStyle = '#7a6a4f';
+            ctx.fillRect(-210, -26, 420, 52);
+            for (var bi = -5; bi <= 5; bi++) {
+                ctx.fillStyle = '#d4af37';
+                ctx.fillRect(bi * 38 - 11, -19, 22, 38);
+            }
+            ctx.restore();
         }
 
         // ---------- 輪廓光(右側 rim light) ----------
