@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: survivor-game
+    env: node
+    region: singapore
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+    disk:
+      name: survivor-game-data
+      mountPath: /opt/render/project/data
+      sizeGB: 1

@@ -399,8 +399,87 @@
                         <button id="codex-btn" class="action-btn unit-btn">角色圖鑑</button>
                         <button id="unit-config-btn" class="action-btn unit-btn">角色庫</button>
                         <button id="settings-trigger-btn" class="action-btn settings-btn">系統設定</button>
+                        <button id="trailer-btn" class="action-btn unit-btn">第三代預告</button>
                     </div>
                 </div>
+
+                <!-- 第三代遊戲預告展示區塊 -->
+                <section id="trailer-showcase" class="trailer-showcase hidden">
+                    <div class="trailer-header">
+                        <h2 class="trailer-title">SURVIVOR EVOLUTION — 第三代</h2>
+                        <p class="trailer-subtitle">全新 3D 生存射擊體驗，即將登陸 Windows 桌面端</p>
+                    </div>
+
+                    <div class="trailer-container">
+                        <!-- 第三代預告圖片展示 -->
+                        <div class="trailer-player">
+                            <img id="trailer-image" class="trailer-image" src="assets/trailer/survivor_v3_poster.jpg"
+                                alt="SURVIVOR EVOLUTION 第三代預告封面">
+                        </div>
+                    </div>
+
+                    <!-- 遊戲特色介紹區塊 -->
+                    <div class="trailer-features">
+                        <h3 class="features-title">遊戲特色</h3>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">🎮</div>
+                                <h4>3D 戰場</div>
+                                <p>全新三維場景與動態燈光，帶來沉浸式生存射擊體驗。</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🔫</div>
+                                <h4>彈幕生存</div>
+                                <p>面對成群敵軍，靈活走位與自動射擊系統，考驗反應與策略。</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🃏</div>
+                                <h4>角色抽卡</div>
+                                <p>星輝召喚與出擊角色加成，組建您的專屬指揮小隊。</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🖥️</div>
+                                <h4>.exe 桌面端</div>
+                                <p>Windows 原生執行，無需瀏覽器，一鍵安裝即玩。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 發布日期資訊 -->
+                    <div class="trailer-release">
+                        <h3 class="release-title">發布資訊</h3>
+                        <div class="release-info">
+                            <div class="release-item">
+                                <span class="release-label">平台</span>
+                                <span class="release-value">Windows (.exe)</span>
+                            </div>
+                            <div class="release-item">
+                                <span class="release-label">預計發布</span>
+                                <span class="release-value" id="release-date-value">2027 Q1</span>
+                            </div>
+                            <div class="release-item">
+                                <span class="release-label">語言</span>
+                                <span class="release-value">繁體中文 / 英文</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 預告互動按鈕 -->
+                    <div class="trailer-actions">
+                        <button id="trailer-wishlist-btn" class="trailer-action-btn wishlist-btn">
+                            <span class="icon">❤️</span> 加入願望清單
+                        </button>
+                        <button id="trailer-notify-btn" class="trailer-action-btn notify-btn">
+                            <span class="icon">🔔</span> 發布通知
+                        </button>
+                        <button id="trailer-share-btn" class="trailer-action-btn share-btn">
+                            <span class="icon">🔗</span> 分享預告
+                        </button>
+                        <button id="trailer-close-btn" class="trailer-action-btn close-btn">
+                            <span class="icon">✕</span> 關閉預告
+                        </button>
+                    </div>
+                </section>
             </div>
         </div>
 

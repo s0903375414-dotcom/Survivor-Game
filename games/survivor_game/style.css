@@ -2510,3 +2510,222 @@ h1 {
     .library-card { width: 104px; }
     .library-card img { width: 84px; height: 105px; }
 }
+
+/* ===== 第三代遊戲預告展示樣式 ===== */
+.trailer-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+.trailer-showcase.hidden { display: none !important; }
+
+.trailer-header {
+    text-align: center;
+}
+.trailer-title {
+    font-size: 34px;
+    font-weight: 900;
+    margin: 0 0 8px 0;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 14px rgba(0, 255, 255, 0.5);
+    font-family: 'Arial Black', sans-serif;
+}
+.trailer-subtitle {
+    font-size: 16px;
+    color: #aaa;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* 第三代預告圖片展示 */
+.trailer-container {
+    width: 100%;
+    background: rgba(10, 15, 25, 0.7);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.trailer-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.trailer-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 遊戲特色介紹區塊 */
+.trailer-features {
+    width: 100%;
+}
+.features-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #00ffff;
+    margin: 0 0 16px 0;
+    text-align: center;
+    letter-spacing: 2px;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+}
+.feature-card {
+    background: rgba(20, 25, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+    transition: all 0.2s;
+}
+.feature-card:hover {
+    border-color: rgba(0, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+.feature-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+}
+.feature-card h4 {
+    font-size: 15px;
+    margin: 0 0 8px 0;
+    color: #fff;
+}
+.feature-card p {
+    font-size: 12px;
+    color: #aaa;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* 發布日期資訊 */
+.trailer-release {
+    width: 100%;
+    margin-top: 8px;
+}
+.release-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd700;
+    margin: 0 0 14px 0;
+    text-align: center;
+    letter-spacing: 2px;
+}
+.release-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    text-align: center;
+}
+.release-item {
+    background: rgba(20, 25, 35, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 14px 10px;
+}
+.release-label {
+    font-size: 12px;
+    color: #888;
+    display: block;
+    margin-bottom: 6px;
+}
+.release-value {
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    display: block;
+}
+
+/* 預告互動按鈕 */
+.trailer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    width: 100;
+    margin-top: 4px;
+}
+.trailer-action-btn {
+    flex: 1 1 auto;
+    min-width: 130px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-sizing: border-box;
+}
+.trailer-action-btn.wishlist-btn {
+    background: linear-gradient(135deg, #ff4444, #ff8800);
+    color: white;
+    box-shadow: 0 0 16px rgba(255, 68, 68, 0.4);
+}
+.trailer-action-btn.notify-btn {
+    background: linear-gradient(135deg, #00d2ff, #2266ff);
+    color: white;
+    box-shadow: 0 0 16px rgba(0, 210, 255, 0.4);
+}
+.trailer-action-btn.share-btn {
+    background: linear-gradient(135deg, #7ee787, #4ade80);
+    color: white;
+    box-shadow: 0 0 16px rgba(126, 231, 135, 0.4);
+}
+.trailer-action-btn.close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.trailer-action-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+.trailer-action-btn.close-btn:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .trailer-title { font-size: 26px; }
+    .trailer-subtitle { font-size: 14px; }
+    .trailer-container { padding: 12px; }
+
+    .features-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feature-card { padding: 12px 8px; }
+    .feature-icon { font-size: 26px; }
+    .feature-card h4 { font-size: 13px; }
+    .feature-card p { font-size: 11px; }
+    .release-info { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .trailer-actions { flex-direction: column; }
+    .trailer-action-btn { width: 100%; min-width: auto; }
+}
+@media (max-width: 480px) {
+    .trailer-title { font-size: 22px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .release-info { grid-template-columns: 1fr; }
+}

@@ -774,6 +774,60 @@ if (menuBtn) {
     menuBtn.addEventListener('click', showMainMenu);
 }
 
+// ===== 第三代預告展示互動邏輯 =====
+const trailerBtn = document.getElementById('trailer-btn');
+const trailerShowcase = document.getElementById('trailer-showcase');
+const trailerImage = document.getElementById('trailer-image');
+const trailerCloseBtn = document.getElementById('trailer-close-btn');
+const trailerWishlistBtn = document.getElementById('trailer-wishlist-btn');
+const trailerNotifyBtn = document.getElementById('trailer-notify-btn');
+const trailerShareBtn = document.getElementById('trailer-share-btn');
+
+function openTrailerShowcase() {
+    if (!trailerShowcase || !trailerImage) return;
+    trailerShowcase.classList.remove('hidden');
+}
+
+function closeTrailerShowcase() {
+    if (!trailerShowcase) return;
+    trailerShowcase.classList.add('hidden');
+}
+
+if (trailerBtn) {
+    trailerBtn.addEventListener('click', openTrailerShowcase);
+}
+if (trailerCloseBtn) {
+    trailerCloseBtn.addEventListener('click', closeTrailerShowcase);
+}
+if (trailerShowcase) {
+    trailerShowcase.addEventListener('click', (e) => {
+        if (e.target === trailerShowcase) closeTrailerShowcase();
+    });
+}
+if (trailerWishlistBtn) {
+    trailerWishlistBtn.addEventListener('click', () => {
+        alert('已將「SURVIVOR EVOLUTION 第三代」加入願望清單。');
+    });
+}
+if (trailerNotifyBtn) {
+    trailerNotifyBtn.addEventListener('click', () => {
+        alert('發布時將透過系統通知與您同步。');
+    });
+}
+if (trailerShareBtn) {
+    trailerShareBtn.addEventListener('click', () => {
+        if (navigator.share) {
+            navigator.share({
+                title: 'SURVIVOR EVOLUTION 第三代',
+                text: '全新 3D 生存射擊體驗，即將登陸 Windows 桌面端。',
+                url: window.location.origin
+            }).catch(() => {/* 分享失敗時忽略 */});
+        } else {
+            alert('無法自動分享，請手動複製連結。');
+        }
+    });
+}
+
 // Login Logic
 
 function saveUserSession() {
