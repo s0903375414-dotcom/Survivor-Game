@@ -797,8 +797,18 @@ if (trailerBtn) {
     trailerBtn.addEventListener('click', openTrailerShowcase);
 }
 if (trailerCloseBtn) {
-    trailerCloseBtn.addEventListener('click', closeTrailerShowcase);
+    trailerCloseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeTrailerShowcase();
+    });
 }
+
+// Esc 鍵關閉預告
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && trailerShowcase && !trailerShowcase.classList.contains('hidden')) {
+        closeTrailerShowcase();
+    }
+});
 if (trailerShowcase) {
     trailerShowcase.addEventListener('click', (e) => {
         // 點擊按鈕時不關閉，交給按鈕自己的事件處理
