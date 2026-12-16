@@ -801,7 +801,9 @@ if (trailerCloseBtn) {
 }
 if (trailerShowcase) {
     trailerShowcase.addEventListener('click', (e) => {
-        if (e.target === trailerShowcase) closeTrailerShowcase();
+        // 點擊按鈕時不關閉，交給按鈕自己的事件處理
+        if (e.target.closest('button')) return;
+        closeTrailerShowcase();
     });
 }
 if (trailerWishlistBtn) {
