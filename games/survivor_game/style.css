@@ -2520,8 +2520,10 @@ h1 {
     width: 100%;
     max-width: 700px;
     margin: 0 auto 30px auto;
-    padding: 0 16px;
+    padding: 0 16px 40px 16px;
     box-sizing: border-box;
+    overflow-y: auto;
+    max-height: 90vh;
 }
 .trailer-showcase.hidden { display: none !important; }
 
